@@ -1378,7 +1378,7 @@ fi</string>
 ## Setup instructions
 
 To finalise the installation follow the instructions at:
-https://github.com/andrejilderda/alfred-toggl-v2#installation--setup
+https://github.com/andrejilderda/alfred-toggl#installation--setup
 
 Enjoy!</string>
 	<key>uidata</key>
@@ -1637,9 +1637,11 @@ Enjoy!</string>
 	</dict>
 	<key>userconfigurationconfig</key>
 	<array/>
+	<key>variablesdontexport</key>
+	<array/>
 	<key>version</key>
-	<string>2.0.0</string>
+	<string>1.0.0</string>
 	<key>webaddress</key>
-	<string>https://github.com/andrejilderda/alfred-toggl-v2</string>
+	<string>https://github.com/andrejilderda/alfred-toggl</string>
 </dict>
 </plist>
