@@ -16,13 +16,17 @@ const {
     entryTaskId,
     entryStart,
     entryStop,
-    entryDuration
+    entryDuration,
+    entryBillable
 } = vars;
 const stopRestart = vars.stopRestart || '';
 
 const workspaceId = alfy.config.get('workspaceId');
 const baseUrl = `https://api.track.toggl.com/api/v9/workspaces/${workspaceId}/time_entries`;
 const isRunning = Number(entryDuration) < 0;
+// these are full PUTs/POSTs, so the flag has to be sent back or Toggl resets
+// the entry to non-billable
+const isBillable = entryBillable === 'true';
 
 const buildBasePayload = () => ({
     workspace_id: Number(workspaceId),
@@ -32,6 +36,7 @@ const buildBasePayload = () => ({
     duration: isRunning ? -1 : Number(entryDuration),
     description: taskNotes || '',
     created_with: 'alfred-toggl',
+    billable: isBillable,
     ...(!isRunning && entryStop ? { stop: entryStop } : {})
 });
 
@@ -107,7 +112,8 @@ try {
             start: new Date().toISOString(),
             duration: -1,
             created_with: 'alfred-toggl',
-            description: taskNotes || ''
+            description: taskNotes || '',
+            billable: isBillable
         });
         notify('Toggl timer started!', `${taskTitle || ''}${taskName ? ', ' + taskName : ''}`);
     } else {

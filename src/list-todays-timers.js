@@ -35,6 +35,7 @@ try {
             entryStart: entry.start,
             entryStop: entry.stop || '',
             entryDuration: entry.duration,
+            entryBillable: entry.billable ? 'true' : '',
             stopRestart: `${isRunning ? 'stop' : 'restart'}`,
             requestMethod: 'PATCH'
         };
