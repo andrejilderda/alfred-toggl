@@ -17,6 +17,7 @@ const formatOutput = (clients, tasksByProject) => project => {
         variables: {
             projectId: project.id,
             projectName: project.name,
+            projectBillable: project.billable ? 'true' : '',
             tasks: JSON.stringify(projectTasks)
         },
         icon: {
